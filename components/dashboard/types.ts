@@ -9,7 +9,6 @@ export type Task = {
   title: string;
   dueDate: string;
   status: TaskStatus;
-  createdAt: string;
 };
 
 export type TaskStore = Record<Workspace, Task[]>;
@@ -24,14 +23,12 @@ export function createInitialTasks(): TaskStore {
         title: "Plan weekend reading list",
         dueDate: "2026-12-04",
         status: "Doing",
-        createdAt: "",
       },
       {
         id: "p2",
         title: "Book a dentist appointment",
         dueDate: "2026-12-08",
         status: "To do",
-        createdAt: "",
       },
     ],
     team: [
@@ -40,21 +37,18 @@ export function createInitialTasks(): TaskStore {
         title: "Finalize Q4 launch checklist",
         dueDate: "2026-12-05",
         status: "Doing",
-        createdAt: "",
       },
       {
         id: "t2",
         title: "Review onboarding flow",
         dueDate: "2026-12-10",
         status: "To do",
-        createdAt: "",
       },
       {
         id: "t3",
         title: "Publish customer case study",
         dueDate: "2026-12-02",
         status: "Done",
-        createdAt: "",
       },
     ],
   };

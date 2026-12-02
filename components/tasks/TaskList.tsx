@@ -11,7 +11,6 @@ type TaskListProps = {
   onDelete: (task: TaskCardTask) => void;
   onOpen?: (task: TaskCardTask) => void;
   draggable?: boolean;
-  onDragStart?: (task: TaskCardTask) => void;
 };
 export function TaskList({ tasks, ...permissions }: TaskListProps) {
   return (

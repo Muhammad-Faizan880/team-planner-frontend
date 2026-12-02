@@ -1,6 +1,18 @@
 import type { SVGProps } from "react";
 
-type IconName = "user" | "team" | "chevronDown" | "magnifying" | "bell" | "check" | "clock" | "arrow" | "sun" | "x" | "warning" | "ellipsis";
+type IconName =
+  | "user"
+  | "team"
+  | "chevronDown"
+  | "magnifying"
+  | "bell"
+  | "check"
+  | "clock"
+  | "arrow"
+  | "sun"
+  | "x"
+  | "warning"
+  | "ellipsis";
 
 const paths: Record<IconName, string> = {
   user: "M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z",
@@ -17,6 +29,26 @@ const paths: Record<IconName, string> = {
   ellipsis: "M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z",
 };
 
-export function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) {
-  return <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true" {...props}><path strokeLinecap="round" strokeLinejoin="round" d={paths[name]} /></svg>;
+export function Icon({
+  name,
+  ...props
+}: { name: IconName } & SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d={paths[name]}
+      />
+    </svg>
+  );
 }

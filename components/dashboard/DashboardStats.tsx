@@ -40,7 +40,7 @@ export function DashboardStats({ total, open, done }: Props) {
       </div>
       <div className="group surface-card min-w-0 animate-fade-in p-4 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-olive-100 hover:shadow-md motion-reduce:animate-none motion-reduce:transform-none motion-reduce:transition-none sm:p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-muted">Weekly progress</span>
+          <span className="text-xs font-medium text-muted">Completion rate</span>
           <b className="text-sm font-bold text-ink">{completion}%</b>
         </div>
         <div

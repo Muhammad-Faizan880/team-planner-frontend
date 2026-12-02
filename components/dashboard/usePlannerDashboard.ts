@@ -220,7 +220,6 @@ export function usePlannerDashboard() {
                 title,
                 dueDate,
                 status: "To do",
-                createdAt: new Date().toISOString(),
               },
             ],
       }),

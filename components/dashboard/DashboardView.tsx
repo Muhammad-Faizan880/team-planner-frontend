@@ -26,12 +26,9 @@ export default function DashboardView() {
     if (selected) dashboard.setDialog(selected);
   };
 
-  const finishTaskAction = async (action: "complete" | "delete") => {
-    if (!dashboard.selectedTask) return;
-    await dashboard.updateTask(
-      dashboard.selectedTask.id,
-      action,
-    );
+  const finishTaskAction = (action: "complete" | "delete") => {
+    const task = dashboard.selectedTask;
+    if (task) void dashboard.updateTask(task.id, action);
   };
 
   return (
@@ -126,10 +123,10 @@ export default function DashboardView() {
             dashboard.setSelectedTask(null);
           }}
           onDelete={() => {
-            void finishTaskAction("delete");
+            finishTaskAction("delete");
           }}
           onComplete={() => {
-            void finishTaskAction("complete");
+            finishTaskAction("complete");
           }}
           onRetry={dashboard.retryLastOperation}
         />

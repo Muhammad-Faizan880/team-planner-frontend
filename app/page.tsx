@@ -1,4 +1,4 @@
-import PlannerDashboard from "../components/dashboard/PlannerDashboard";
+import DashboardView from "../components/dashboard/DashboardView";
 export default function Home() {
-  return <PlannerDashboard />;
+  return <DashboardView />;
 }

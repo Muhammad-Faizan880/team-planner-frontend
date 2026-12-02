@@ -14,7 +14,6 @@ function isTask(value: unknown): value is Task {
     typeof value.id === "string" &&
     typeof value.title === "string" &&
     typeof value.dueDate === "string" &&
-    typeof value.createdAt === "string" &&
     typeof value.status === "string" &&
     taskStatuses.has(value.status)
   );

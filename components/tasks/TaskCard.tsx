@@ -13,7 +13,6 @@ type TaskCardProps = {
   onDelete: (task: TaskCardTask) => void;
   onOpen?: (task: TaskCardTask) => void;
   draggable?: boolean;
-  onDragStart?: (task: TaskCardTask) => void;
 };
 export function TaskCard({
   task,
@@ -26,7 +25,6 @@ export function TaskCard({
   onDelete,
   onOpen,
   draggable,
-  onDragStart,
 }: TaskCardProps) {
   const tone =
     task.status === "Done"
@@ -40,15 +38,18 @@ export function TaskCard({
       draggable={draggable && !isSaving}
       onDragStart={(event) => {
         event.dataTransfer.setData("task-id", task.id);
-        onDragStart?.(task);
       }}
     >
       <button
         type="button"
         className={`icon-center mt-0.5 h-5 w-5 shrink-0 rounded-md border transition-colors duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50 ${task.status === "Done" ? "border-olive-500 bg-olive-500 text-white" : "border-line bg-white hover:border-olive-500"}`}
-        disabled={!canComplete || isSaving}
+        disabled={!canComplete || isSaving || task.status === "Done"}
         onClick={() => onComplete(task)}
-        aria-label={`Mark ${task.title} complete`}
+        aria-label={
+          task.status === "Done"
+            ? `${task.title} is complete`
+            : `Mark ${task.title} complete`
+        }
       >
         {task.status === "Done" && <Icon name="check" />}
       </button>
