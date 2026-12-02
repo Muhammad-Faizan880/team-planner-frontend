@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { Header } from "../layout/Header";
 import { Sidebar } from "../layout/Sidebar";
 import { TaskDetailsModal, TaskFormModal } from "../tasks/TaskModals";
@@ -13,6 +14,7 @@ import { usePlannerDashboard } from "./usePlannerDashboard";
 
 export default function DashboardView() {
   const dashboard = usePlannerDashboard();
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const openTask = (task: TaskCardTask) => {
     const selected = dashboard.currentTasks.find((item) => item.id === task.id);
@@ -45,6 +47,7 @@ export default function DashboardView() {
         <Header
           workspace={dashboard.workspace}
           onWorkspaceChange={dashboard.switchWorkspace}
+          onSearch={() => searchInputRef.current?.focus()}
         />
         <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
           <DashboardWelcome
@@ -63,10 +66,9 @@ export default function DashboardView() {
           <TaskToolbar
             total={dashboard.currentTasks.length}
             view={dashboard.view}
-            filter={dashboard.filter}
             query={dashboard.query}
+            searchInputRef={searchInputRef}
             onViewChange={dashboard.setView}
-            onFilterChange={dashboard.setFilter}
             onQueryChange={dashboard.setQuery}
           />
           <TaskResults
@@ -76,9 +78,7 @@ export default function DashboardView() {
             error={dashboard.error}
             notice={dashboard.notice}
             view={dashboard.view}
-            hasActiveSearch={
-              dashboard.filter !== "All" || dashboard.query.trim().length > 0
-            }
+            hasActiveSearch={dashboard.query.trim().length > 0}
             canCreate={dashboard.can("create") && !dashboard.isSaving}
             canComplete={dashboard.can("complete")}
             canEdit={dashboard.can("edit")}

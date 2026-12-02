@@ -105,7 +105,7 @@ export function TaskResults({
           </h3>
           <p className="mt-1 text-sm text-muted">
             {hasActiveSearch
-              ? "Try changing the search or status filter."
+              ? "Try changing the search."
               : "Clear space for what matters next."}
           </p>
           {!hasActiveSearch && canCreate && (

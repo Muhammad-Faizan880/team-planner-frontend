@@ -13,11 +13,8 @@ export function Sidebar({
   onWorkspaceChange,
 }: SidebarProps) {
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 self-start flex-col border-r border-line bg-surface p-5 md:flex">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 self-start flex-col border-r border-line bg-surface p-5 lg:flex">
       <div className="mb-12 ml-3 flex items-center gap-2 text-lg font-bold">
-        <span className="icon-center h-9 w-9 rounded-xl bg-olive-500 text-white shadow-sm">
-          <Icon name="sparkles" />
-        </span>
         Panthoris<span className="text-olive-500">.</span>
       </div>
       <div className="mb-3 px-3 text-[10px] font-bold tracking-widest text-muted">WORKSPACES</div>

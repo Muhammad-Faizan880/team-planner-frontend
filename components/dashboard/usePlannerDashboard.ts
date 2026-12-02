@@ -17,7 +17,6 @@ import { loadTaskStore, saveTaskStore } from "./taskRepository";
 import { simulateTaskRequest } from "./taskService";
 
 type TaskDialog = "add" | Task | null;
-type TaskFilter = TaskStatus | "All";
 
 function getLocalToday() {
   const date = new Date();
@@ -38,7 +37,6 @@ export function usePlannerDashboard() {
   const [dialog, setDialog] = useState<TaskDialog>(null);
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [view, setView] = useState<TaskView>("board");
-  const [filter, setFilter] = useState<TaskFilter>("All");
   const [query, setQuery] = useState("");
   const tasksRef = useRef(tasks);
   const requestInFlight = useRef(false);
@@ -72,12 +70,10 @@ export function usePlannerDashboard() {
   const currentTasks = tasks[workspace];
   const visibleTasks = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return currentTasks.filter(
-      (task) =>
-        (filter === "All" || task.status === filter) &&
-        task.title.toLowerCase().includes(normalizedQuery),
+    return currentTasks.filter((task) =>
+      task.title.toLowerCase().includes(normalizedQuery),
     );
-  }, [currentTasks, filter, query]);
+  }, [currentTasks, query]);
 
   const stats = useMemo(
     () => ({
@@ -96,7 +92,6 @@ export function usePlannerDashboard() {
   const switchWorkspace = (nextWorkspace: Workspace) => {
     if (nextWorkspace === workspace) return;
     setWorkspace(nextWorkspace);
-    setFilter("All");
     setQuery("");
     setError(null);
     setNotice(null);
@@ -246,12 +241,10 @@ export function usePlannerDashboard() {
     dialog,
     selectedTask,
     view,
-    filter,
     query,
     can,
     switchWorkspace,
     setView,
-    setFilter,
     setQuery,
     setNotice,
     setDialog,

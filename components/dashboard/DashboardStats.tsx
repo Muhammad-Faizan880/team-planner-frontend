@@ -38,7 +38,7 @@ export function DashboardStats({ total, open, done }: Props) {
           <small className="block truncate text-xs text-muted">Completed</small>
         </span>
       </div>
-      <div className="surface-card col-span-2 p-4 sm:p-5 xl:col-span-1">
+      <div className="surface-card min-w-0 p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-muted">Weekly progress</span>
           <b className="text-sm font-bold text-ink">{completion}%</b>

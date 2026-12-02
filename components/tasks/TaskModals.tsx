@@ -21,7 +21,7 @@ export function TaskFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="task-form-title"
-        className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-7"
         onSubmit={onSubmit}
         onMouseDown={(event) => event.stopPropagation()}
       >
@@ -101,7 +101,7 @@ export function TaskDetailsModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="task-details-title"
-        className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-7"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <button
@@ -113,7 +113,7 @@ export function TaskDetailsModal({
           <Icon name="x" />
         </button>
         <div className="text-[10px] font-bold tracking-widest text-muted">TASK DETAILS</div>
-        <h2 id="task-details-title" className="mt-2 text-xl font-bold text-ink">{task.title}</h2>
+        <h2 id="task-details-title" className="mt-2 break-words pr-8 text-xl font-bold text-ink">{task.title}</h2>
         <div className="flex items-center justify-between border-b border-line py-3 text-xs text-muted">
           <span>Status</span>
           <Badge tone={tone}>{task.status}</Badge>
@@ -122,19 +122,20 @@ export function TaskDetailsModal({
           <span>Due date</span>
           <strong>{task.dueDate}</strong>
         </div>
-        <div className="mt-6 flex justify-end gap-2">
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
           {canEdit && (
-            <button type="button" className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-muted hover:bg-olive-50" disabled={isSaving} onClick={onEdit}>
+            <button type="button" className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-muted hover:bg-olive-50 sm:w-auto" disabled={isSaving} onClick={onEdit}>
               Edit task
             </button>
           )}
           {canDelete && (
-            <button type="button" className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50" disabled={isSaving} onClick={onDelete}>
+            <button type="button" className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50 sm:w-auto" disabled={isSaving} onClick={onDelete}>
               Delete
             </button>
           )}
           <button
-            className="rounded-lg bg-olive-500 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-olive-600 disabled:cursor-not-allowed disabled:opacity-50"
+            type="button"
+            className="w-full rounded-lg bg-olive-500 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-olive-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             disabled={isSaving || !canComplete || task.status === "Done"}
             onClick={onComplete}
           >

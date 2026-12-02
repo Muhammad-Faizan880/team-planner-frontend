@@ -34,7 +34,7 @@ export function TaskCard({
         : "neutral";
   return (
     <article
-      className={`flex min-h-[88px] items-start gap-3 rounded-xl border border-line bg-white p-3 shadow-sm transition hover:border-olive-500 hover:shadow-md sm:p-4 ${onOpen ? "cursor-pointer" : ""}`}
+      className="flex min-h-[88px] min-w-0 items-start gap-3 rounded-xl border border-line bg-white p-3 shadow-sm transition hover:border-olive-500 hover:shadow-md sm:p-4"
       draggable={draggable}
       onDragStart={(event) => {
         event.dataTransfer.setData("task-id", task.id);

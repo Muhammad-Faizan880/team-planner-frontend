@@ -14,7 +14,7 @@ type TaskListProps = {
 };
 export function TaskList({ tasks, ...permissions }: TaskListProps) {
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 gap-2">
       {tasks.map((task) => (
         <TaskCard key={task.id} task={task} {...permissions} />
       ))}
