@@ -1,21 +1,16 @@
 import type { FormEvent } from "react";
 import { Icon } from "../Icon";
 import { Badge } from "../ui/Badge";
-
-export type ModalTask = {
-  id: string;
-  title: string;
-  dueDate: string;
-  status: "To do" | "Doing" | "Done";
-};
+import type { Task } from "../dashboard/types";
+export type ModalTask = Pick<Task, "id" | "title" | "dueDate" | "status">;
 export function TaskFormModal({
   task,
-  today,
+  isSaving,
   onClose,
   onSubmit,
 }: {
   task: "add" | ModalTask;
-  today: string;
+  isSaving: boolean;
   onClose: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }) {
@@ -23,6 +18,9 @@ export function TaskFormModal({
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4" onMouseDown={onClose}>
       <form
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="task-form-title"
         className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl"
         onSubmit={onSubmit}
         onMouseDown={(event) => event.stopPropagation()}
@@ -31,7 +29,7 @@ export function TaskFormModal({
           <Icon name="x" />
         </button>
         <div className="text-[10px] font-bold tracking-widest text-muted">{editing ? "EDIT TASK" : "NEW TASK"}</div>
-        <h2 className="mt-2 text-xl font-bold text-ink">{editing ? "Update task" : "Create a task"}</h2>
+        <h2 id="task-form-title" className="mt-2 text-xl font-bold text-ink">{editing ? "Update task" : "Create a task"}</h2>
         <p className="mb-5 text-xs text-muted">Keep it clear and actionable.</p>
         <label className="mb-4 block text-xs font-semibold text-muted">
           Task title
@@ -41,6 +39,8 @@ export function TaskFormModal({
             defaultValue={editing ? task.title : ""}
             autoFocus
             placeholder="e.g. Prepare weekly report"
+            required
+            maxLength={120}
           />
         </label>
         <label className="mb-4 block text-xs font-semibold text-muted">
@@ -50,14 +50,19 @@ export function TaskFormModal({
             type="date"
             name="dueDate"
             defaultValue={editing ? task.dueDate : ""}
-            min={today}
+            required
           />
         </label>
         <div className="mt-6 flex justify-end gap-2">
           <button type="button" className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-muted hover:bg-olive-50" onClick={onClose}>
             Cancel
           </button>
-          <button className="rounded-lg bg-olive-500 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-olive-600">Save task</button>
+          <button
+            disabled={isSaving}
+            className="rounded-lg bg-olive-500 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-olive-600 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isSaving ? "Saving..." : "Save task"}
+          </button>
         </div>
       </form>
     </div>
@@ -65,6 +70,7 @@ export function TaskFormModal({
 }
 export function TaskDetailsModal({
   task,
+  isSaving,
   canEdit,
   canDelete,
   canComplete,
@@ -74,6 +80,7 @@ export function TaskDetailsModal({
   onComplete,
 }: {
   task: ModalTask;
+  isSaving: boolean;
   canEdit: boolean;
   canDelete: boolean;
   canComplete: boolean;
@@ -91,10 +98,14 @@ export function TaskDetailsModal({
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4" onMouseDown={onClose}>
       <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="task-details-title"
         className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <button
+          type="button"
           className="absolute right-4 top-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-olive-50"
           onClick={onClose}
           aria-label="Close task details"
@@ -102,7 +113,7 @@ export function TaskDetailsModal({
           <Icon name="x" />
         </button>
         <div className="text-[10px] font-bold tracking-widest text-muted">TASK DETAILS</div>
-        <h2 className="mt-2 text-xl font-bold text-ink">{task.title}</h2>
+        <h2 id="task-details-title" className="mt-2 text-xl font-bold text-ink">{task.title}</h2>
         <div className="flex items-center justify-between border-b border-line py-3 text-xs text-muted">
           <span>Status</span>
           <Badge tone={tone}>{task.status}</Badge>
@@ -113,18 +124,18 @@ export function TaskDetailsModal({
         </div>
         <div className="mt-6 flex justify-end gap-2">
           {canEdit && (
-            <button className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-muted hover:bg-olive-50" onClick={onEdit}>
+            <button type="button" className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-muted hover:bg-olive-50" disabled={isSaving} onClick={onEdit}>
               Edit task
             </button>
           )}
           {canDelete && (
-            <button className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-50" onClick={onDelete}>
+            <button type="button" className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50" disabled={isSaving} onClick={onDelete}>
               Delete
             </button>
           )}
           <button
             className="rounded-lg bg-olive-500 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-olive-600 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled={!canComplete || task.status === "Done"}
+            disabled={isSaving || !canComplete || task.status === "Done"}
             onClick={onComplete}
           >
             {task.status === "Done" ? "Completed" : "Mark complete"}

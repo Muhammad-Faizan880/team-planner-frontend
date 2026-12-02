@@ -1,8 +1,8 @@
-import type { Task, TaskStatus, TaskStore } from "./types";
+import type { Task, TaskStore } from "./types";
 import { createInitialTasks } from "./types";
 
 const STORAGE_KEY = "team-planner-tasks";
-const taskStatuses = new Set<TaskStatus>(["To do", "Doing", "Done"]);
+const taskStatuses: ReadonlySet<string> = new Set(["To do", "Doing", "Done"]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -16,7 +16,7 @@ function isTask(value: unknown): value is Task {
     typeof value.dueDate === "string" &&
     typeof value.createdAt === "string" &&
     typeof value.status === "string" &&
-    taskStatuses.has(value.status as TaskStatus)
+    taskStatuses.has(value.status)
   );
 }
 

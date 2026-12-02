@@ -19,6 +19,14 @@ import { simulateTaskRequest } from "./taskService";
 type TaskDialog = "add" | Task | null;
 type TaskFilter = TaskStatus | "All";
 
+function getLocalToday() {
+  const date = new Date();
+  const localDate = new Date(
+    date.getTime() - date.getTimezoneOffset() * 60_000,
+  );
+  return localDate.toISOString().slice(0, 10);
+}
+
 export function usePlannerDashboard() {
   const [workspace, setWorkspace] = useState<Workspace>("team");
   const [role, setRole] = useState<WorkspaceRole>("Owner");
@@ -57,7 +65,8 @@ export function usePlannerDashboard() {
   }, []);
 
   useEffect(() => {
-    loadSavedTasks();
+    const timer = window.setTimeout(loadSavedTasks, 0);
+    return () => window.clearTimeout(timer);
   }, [loadSavedTasks]);
 
   const currentTasks = tasks[workspace];
@@ -136,7 +145,7 @@ export function usePlannerDashboard() {
       setNotice("Add a title and due date first.");
       return;
     }
-    if (dueDate < getToday()) {
+    if (dueDate < getLocalToday()) {
       setNotice("Choose a due date that is today or later.");
       return;
     }
@@ -222,14 +231,6 @@ export function usePlannerDashboard() {
     }
   };
 
-  const getToday = () => {
-    const date = new Date();
-    const localDate = new Date(
-      date.getTime() - date.getTimezoneOffset() * 60_000,
-    );
-    return localDate.toISOString().slice(0, 10);
-  };
-
   return {
     workspace,
     role,
@@ -247,7 +248,6 @@ export function usePlannerDashboard() {
     view,
     filter,
     query,
-    today: getToday(),
     can,
     switchWorkspace,
     setView,

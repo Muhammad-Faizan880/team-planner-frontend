@@ -1,11 +1,7 @@
 import { Icon } from "../Icon";
 import { Badge } from "../ui/Badge";
-export type TaskCardTask = {
-  id: string;
-  title: string;
-  dueDate: string;
-  status: "To do" | "Doing" | "Done";
-};
+import type { Task } from "../dashboard/types";
+export type TaskCardTask = Pick<Task, "id" | "title" | "dueDate" | "status">;
 type TaskCardProps = {
   task: TaskCardTask;
   canComplete: boolean;
@@ -38,63 +34,53 @@ export function TaskCard({
         : "neutral";
   return (
     <article
-      className="flex min-h-[88px] cursor-pointer items-start gap-3 rounded-xl border border-line bg-white p-3 shadow-sm transition hover:border-olive-500 hover:shadow-md sm:p-4"
+      className={`flex min-h-[88px] items-start gap-3 rounded-xl border border-line bg-white p-3 shadow-sm transition hover:border-olive-500 hover:shadow-md sm:p-4 ${onOpen ? "cursor-pointer" : ""}`}
       draggable={draggable}
       onDragStart={(event) => {
         event.dataTransfer.setData("task-id", task.id);
         onDragStart?.(task);
       }}
-      onClick={() => onOpen?.(task)}
-      role={onOpen ? "button" : undefined}
-      tabIndex={onOpen ? 0 : undefined}
-      onKeyDown={(event) => {
-        if (onOpen && (event.key === "Enter" || event.key === " ")) {
-          event.preventDefault();
-          onOpen(task);
-        }
-      }}
     >
       <button
+        type="button"
         className={`icon-center mt-0.5 h-5 w-5 shrink-0 rounded-md border transition-colors ${task.status === "Done" ? "border-olive-500 bg-olive-500 text-white" : "border-line bg-white hover:border-olive-500"}`}
         disabled={!canComplete}
-        onClick={(event) => {
-          event.stopPropagation();
-          onComplete(task);
-        }}
+        onClick={() => onComplete(task)}
         aria-label={`Mark ${task.title} complete`}
       >
         {task.status === "Done" && <Icon name="check" />}
       </button>
-      <div className="min-w-0 flex-1">
+      <button
+        type="button"
+        className="min-w-0 flex-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-500"
+        onClick={() => onOpen?.(task)}
+        disabled={!onOpen}
+      >
         <h3 className={`break-words text-sm font-semibold leading-5 ${task.status === "Done" ? "text-muted line-through" : "text-ink"}`}>
           {task.title}
         </h3>
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           <span className="inline-flex items-center gap-1">
             <Icon className="h-3.5 w-3.5" name="clock" /> Due {task.dueDate}
           </span>
           <Badge tone={tone}>{task.status}</Badge>
-        </div>
-      </div>
+        </span>
+      </button>
       <div className="ml-auto flex shrink-0 items-center gap-1 self-start">
         {canEdit && (
           <button
+            type="button"
             className="rounded-md px-2 py-1 text-xs font-medium text-muted transition hover:bg-olive-50 hover:text-olive-700"
-            onClick={(event) => {
-              event.stopPropagation();
-              onEdit(task);
-            }}
+            onClick={() => onEdit(task)}
           >
             Edit
           </button>
         )}
         {canDelete && (
           <button
+            type="button"
             className="rounded-md px-2 py-1 text-xs font-medium text-red-700 transition hover:bg-red-50"
-            onClick={(event) => {
-              event.stopPropagation();
-              onDelete(task);
-            }}
+            onClick={() => onDelete(task)}
           >
             Delete
           </button>

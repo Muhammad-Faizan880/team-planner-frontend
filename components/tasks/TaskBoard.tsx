@@ -1,7 +1,7 @@
 import { TaskList } from "./TaskList";
 import type { TaskCardTask } from "./TaskCard";
+import type { TaskStatus } from "../dashboard/types";
 
-type Status = "To do" | "Doing" | "Done";
 type Props = {
   tasks: TaskCardTask[];
   canComplete: boolean;
@@ -11,13 +11,13 @@ type Props = {
   onEdit: (task: TaskCardTask) => void;
   onDelete: (task: TaskCardTask) => void;
   onOpen: (task: TaskCardTask) => void;
-  onMove: (task: TaskCardTask, status: Status) => void;
+  onMove: (task: TaskCardTask, status: TaskStatus) => void;
 };
 
 export function TaskBoard({ tasks, onMove, ...actions }: Props) {
   return (
     <div className="flex snap-x gap-4 overflow-x-auto pb-3 md:grid md:grid-cols-3 md:overflow-visible">
-      {(["To do", "Doing", "Done"] as Status[]).map((status) => {
+      {(["To do", "Doing", "Done"] as TaskStatus[]).map((status) => {
         const column = tasks.filter((task) => task.status === status);
         return (
           <section
