@@ -56,7 +56,7 @@ export function WorkspaceRoleSelector({
   return (
     <div
       ref={containerRef}
-      className={`relative w-36 shrink-0 rounded-xl border bg-white shadow-sm transition-[border-color,box-shadow] duration-200 ease-out ${isOpen ? "border-olive-500 ring-2 ring-olive-100" : "border-line hover:border-olive-100 hover:shadow-md"}`}
+      className={` relative w-36 shrink-0 rounded-xl border bg-white shadow-sm transition-[border-color,box-shadow] duration-200 ease-out ${isOpen ? "border-olive-500 ring-2 ring-olive-100" : "border-line hover:border-olive-100 hover:shadow-md"}`}
     >
       <button
         ref={triggerRef}
@@ -66,7 +66,7 @@ export function WorkspaceRoleSelector({
         aria-expanded={isOpen}
         disabled={isSaving}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex min-h-12 w-full items-center gap-2 rounded-xl px-2.5 text-left outline-none disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-olive-500"
+        className="cursor-pointer flex min-h-12 w-full items-center gap-2 rounded-xl px-2.5 text-left outline-none disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-olive-500"
       >
         <span className="icon-center h-8 w-8 rounded-lg bg-olive-50 text-olive-700">
           <Icon className="h-4 w-4" name="user" />

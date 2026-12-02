@@ -59,10 +59,9 @@ export function TaskFormModal({
         onSubmit={onSubmit}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <button type="button" className="absolute right-4 top-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors duration-150 hover:bg-olive-50 hover:text-olive-700" onClick={onClose}>
+        <button type="button" className="cursor-pointer absolute right-4 top-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors duration-150 hover:bg-olive-50 hover:text-olive-700" onClick={onClose}>
           <Icon name="x" />
         </button>
-        <div className="text-[10px] font-bold tracking-widest text-muted">{editing ? "EDIT TASK" : "NEW TASK"}</div>
         <h2 id="task-form-title" className="mt-2 text-xl font-bold text-ink">{editing ? "Update task" : "Create a task"}</h2>
         <p className="mb-5 text-xs text-muted">Keep it clear and actionable.</p>
         <RequestError error={error} isSaving={isSaving} onRetry={onRetry} />
@@ -89,12 +88,12 @@ export function TaskFormModal({
           />
         </label>
         <div className="mt-6 flex justify-end gap-2">
-          <button type="button" className="rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-muted transition-colors duration-150 hover:bg-olive-50 hover:text-olive-700" onClick={onClose}>
+          <button type="button" className="cursor-pointer rounded-lg border border-line bg-white px-3 py-2.5 text-xs font-semibold text-muted transition-colors duration-150 hover:bg-olive-50 hover:text-olive-700" onClick={onClose}>
             Cancel
           </button>
           <button
             disabled={isSaving}
-            className="rounded-lg bg-olive-500 px-4 py-2.5 text-xs font-bold text-white shadow transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-olive-600 hover:shadow-md active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none"
+            className="cursor-pointer rounded-lg bg-olive-500 px-4 py-2.5 text-xs font-bold text-white shadow transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-olive-600 hover:shadow-md active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none"
           >
             {isSaving ? "Saving..." : "Save task"}
           </button>

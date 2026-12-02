@@ -73,7 +73,7 @@ export function TaskCard({
         {canEdit && (
           <button
             type="button"
-            className="rounded-md px-2 py-1 text-xs font-medium text-muted transition-colors duration-150 ease-out hover:bg-olive-50 hover:text-olive-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-muted transition-colors duration-150 ease-out hover:bg-olive-50 hover:text-olive-700 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isSaving}
             onClick={() => onEdit(task)}
           >
@@ -83,7 +83,7 @@ export function TaskCard({
         {canDelete && (
           <button
             type="button"
-            className="rounded-md px-2 py-1 text-xs font-medium text-red-700 transition-colors duration-150 ease-out hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-red-700 transition-colors duration-150 ease-out hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isSaving}
             onClick={() => onDelete(task)}
           >
