@@ -30,7 +30,7 @@ export function Sidebar({
         className={`flex w-full items-center justify-start gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors ${workspace === "team" ? "bg-olive-50 font-semibold text-olive-700" : "text-muted hover:bg-olive-50/70 hover:text-ink"}`}
         onClick={() => onWorkspaceChange("team")}
       >
-        <Icon className="h-5 w-5" name="users" />
+        <Icon className="h-5 w-5" name="team" />
         <span>Team</span>
         <small className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] text-muted">{teamCount}</small>
       </button>
