@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import { Header } from "../layout/Header";
@@ -28,11 +28,10 @@ export default function DashboardView() {
 
   const finishTaskAction = async (action: "complete" | "delete") => {
     if (!dashboard.selectedTask) return;
-    const updated = await dashboard.updateTask(
+    await dashboard.updateTask(
       dashboard.selectedTask.id,
       action,
     );
-    if (updated) dashboard.setSelectedTask(null);
   };
 
   return (
@@ -84,7 +83,7 @@ export default function DashboardView() {
             canEdit={dashboard.can("edit")}
             canDelete={dashboard.can("delete")}
             onClearNotice={() => dashboard.setNotice(null)}
-            onReload={dashboard.loadSavedTasks}
+            onRetry={dashboard.retryLastOperation}
             onAddTask={() => dashboard.setDialog("add")}
             onComplete={(task) => {
               void dashboard.updateTask(task.id, "complete");
@@ -107,14 +106,17 @@ export default function DashboardView() {
         <TaskFormModal
           task={dashboard.dialog}
           isSaving={dashboard.isSaving}
+          error={dashboard.error}
           onClose={() => dashboard.setDialog(null)}
           onSubmit={dashboard.saveTask}
+          onRetry={dashboard.retryLastOperation}
         />
       )}
       {dashboard.selectedTask && (
         <TaskDetailsModal
           task={dashboard.selectedTask}
           isSaving={dashboard.isSaving}
+          error={dashboard.error}
           canEdit={dashboard.can("edit")}
           canDelete={dashboard.can("delete")}
           canComplete={dashboard.can("complete")}
@@ -129,6 +131,7 @@ export default function DashboardView() {
           onComplete={() => {
             void finishTaskAction("complete");
           }}
+          onRetry={dashboard.retryLastOperation}
         />
       )}
     </main>

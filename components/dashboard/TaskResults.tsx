@@ -18,13 +18,13 @@ type Props = {
   canEdit: boolean;
   canDelete: boolean;
   onClearNotice: () => void;
-  onReload: () => void;
+  onRetry: () => void;
   onAddTask: () => void;
   onComplete: (task: TaskCardTask) => void;
   onEdit: (task: TaskCardTask) => void;
   onDelete: (task: TaskCardTask) => void;
   onOpen: (task: TaskCardTask) => void;
-  onMove: (task: TaskCardTask, status: TaskStatus) => void;
+  onMove: (task: TaskCardTask, status: TaskStatus) => void | Promise<boolean>;
 };
 
 export function TaskResults({
@@ -40,7 +40,7 @@ export function TaskResults({
   canEdit,
   canDelete,
   onClearNotice,
-  onReload,
+  onRetry,
   onAddTask,
   onComplete,
   onEdit,
@@ -48,13 +48,11 @@ export function TaskResults({
   onOpen,
   onMove,
 }: Props) {
-  const actionsEnabled = !isSaving;
-
   return (
     <>
       {notice && (
         <div
-          className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          className="mb-4 flex animate-fade-in items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 motion-reduce:animate-none"
           role="status"
         >
           <span>{notice}</span>
@@ -70,7 +68,7 @@ export function TaskResults({
       )}
       {error && (
         <div
-          className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800"
+          className="mb-4 flex animate-fade-in items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800 motion-reduce:animate-none"
           role="alert"
         >
           <Icon className="h-5 w-5 shrink-0" name="warning" />
@@ -80,23 +78,24 @@ export function TaskResults({
           </div>
           <button
             type="button"
-            className="ml-auto shrink-0 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-red-100"
-            onClick={onReload}
+            className="ml-auto shrink-0 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isSaving || isLoading}
+            onClick={onRetry}
           >
-            Reload saved tasks
+            {isSaving || isLoading ? "Retrying..." : "Retry"}
           </button>
         </div>
       )}
       {isLoading ? (
         <div
-          className="surface-card flex min-h-48 items-center justify-center gap-3 p-6 text-sm text-muted"
+          className="surface-card flex min-h-48 animate-fade-in items-center justify-center gap-3 p-6 text-sm text-muted motion-reduce:animate-none"
           role="status"
         >
           <span className="h-5 w-5 animate-spin rounded-full border-2 border-olive-100 border-t-olive-500" />
           Loading your tasks...
         </div>
       ) : tasks.length === 0 ? (
-        <div className="surface-card flex min-h-64 flex-col items-center justify-center px-5 py-12 text-center">
+        <div className="surface-card flex min-h-64 animate-fade-in flex-col items-center justify-center px-5 py-12 text-center motion-reduce:animate-none">
           <div className="icon-center mb-4 h-12 w-12 rounded-2xl bg-olive-50 text-olive-600">
             <Icon className="h-6 w-6" name="sun" />
           </div>
@@ -123,9 +122,10 @@ export function TaskResults({
       ) : view === "board" ? (
         <TaskBoard
           tasks={tasks}
-          canComplete={canComplete && actionsEnabled}
-          canEdit={canEdit && actionsEnabled}
-          canDelete={canDelete && actionsEnabled}
+          canComplete={canComplete}
+          canEdit={canEdit}
+          canDelete={canDelete}
+          isSaving={isSaving}
           onComplete={onComplete}
           onEdit={onEdit}
           onDelete={onDelete}
@@ -135,9 +135,10 @@ export function TaskResults({
       ) : (
         <TaskList
           tasks={tasks}
-          canComplete={canComplete && actionsEnabled}
-          canEdit={canEdit && actionsEnabled}
-          canDelete={canDelete && actionsEnabled}
+          canComplete={canComplete}
+          canEdit={canEdit}
+          canDelete={canDelete}
+          isSaving={isSaving}
           onComplete={onComplete}
           onEdit={onEdit}
           onDelete={onDelete}

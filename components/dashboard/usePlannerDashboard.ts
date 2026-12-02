@@ -40,8 +40,10 @@ export function usePlannerDashboard() {
   const [query, setQuery] = useState("");
   const tasksRef = useRef(tasks);
   const requestInFlight = useRef(false);
+  const retryOperationRef = useRef<(() => Promise<boolean>) | null>(null);
 
   const loadSavedTasks = useCallback(() => {
+    retryOperationRef.current = null;
     setIsLoading(true);
     setError(null);
     try {
@@ -91,6 +93,7 @@ export function usePlannerDashboard() {
 
   const switchWorkspace = (nextWorkspace: Workspace) => {
     if (nextWorkspace === workspace) return;
+    retryOperationRef.current = null;
     setWorkspace(nextWorkspace);
     setQuery("");
     setError(null);
@@ -101,21 +104,35 @@ export function usePlannerDashboard() {
 
   const runTaskRequest = async (
     updateStore: (current: TaskStore) => TaskStore,
+    optimistic = false,
   ) => {
     if (requestInFlight.current) return false;
 
     requestInFlight.current = true;
     setIsSaving(true);
     setError(null);
+    let previousTasks: TaskStore | null = null;
+    let optimisticTasks: TaskStore | null = null;
 
     try {
+      if (optimistic) {
+        previousTasks = tasksRef.current;
+        optimisticTasks = updateStore(previousTasks);
+        tasksRef.current = optimisticTasks;
+        setTasks(optimisticTasks);
+      }
+
       await simulateTaskRequest();
-      const nextTasks = updateStore(tasksRef.current);
+      const nextTasks = optimisticTasks ?? updateStore(tasksRef.current);
       saveTaskStore(nextTasks);
       tasksRef.current = nextTasks;
       setTasks(nextTasks);
       return true;
     } catch (requestError) {
+      if (optimisticTasks && previousTasks) {
+        tasksRef.current = previousTasks;
+        setTasks(previousTasks);
+      }
       setError(
         requestError instanceof Error
           ? requestError.message
@@ -126,6 +143,40 @@ export function usePlannerDashboard() {
       requestInFlight.current = false;
       setIsSaving(false);
     }
+  };
+
+  const runRetryableTaskRequest = async (
+    updateStore: (current: TaskStore) => TaskStore,
+    onSuccess?: () => void,
+    optimistic = false,
+  ) => {
+    if (requestInFlight.current) return false;
+
+    retryOperationRef.current = null;
+    const attempt = async (): Promise<boolean> => {
+      const saved = await runTaskRequest(updateStore, optimistic);
+      if (saved) {
+        retryOperationRef.current = null;
+        onSuccess?.();
+      } else {
+        retryOperationRef.current = attempt;
+      }
+      return saved;
+    };
+
+    return attempt();
+  };
+
+  const retryLastOperation = async () => {
+    if (requestInFlight.current) return;
+
+    const retryOperation = retryOperationRef.current;
+    if (retryOperation) {
+      await retryOperation();
+      return;
+    }
+
+    loadSavedTasks();
   };
 
   const saveTask = async (event: FormEvent<HTMLFormElement>) => {
@@ -149,33 +200,35 @@ export function usePlannerDashboard() {
     }
     if (!editingTask && tasksRef.current[targetWorkspace].length >= MAX_TASKS_PER_WORKSPACE) {
       setNotice(
-        `You have reached the ${MAX_TASKS_PER_WORKSPACE}-task limit. Delete a task to free a slot.`,
+        `This space is limited to ${MAX_TASKS_PER_WORKSPACE} tasks. Upgrade your plan to add more.`,
       );
+      setDialog(null);
       return;
     }
 
-    const saved = await runTaskRequest((current) => ({
-      ...current,
-      [targetWorkspace]: editingTask
-        ? current[targetWorkspace].map((task) =>
-            task.id === editingTask.id ? { ...task, title, dueDate } : task,
-          )
-        : [
-            ...current[targetWorkspace],
-            {
-              id: crypto.randomUUID(),
-              title,
-              dueDate,
-              status: "To do",
-              createdAt: new Date().toISOString(),
-            },
-          ],
-    }));
-
-    if (saved) {
-      setDialog(null);
-      setNotice(null);
-    }
+    await runRetryableTaskRequest(
+      (current) => ({
+        ...current,
+        [targetWorkspace]: editingTask
+          ? current[targetWorkspace].map((task) =>
+              task.id === editingTask.id ? { ...task, title, dueDate } : task,
+            )
+          : [
+              ...current[targetWorkspace],
+              {
+                id: crypto.randomUUID(),
+                title,
+                dueDate,
+                status: "To do",
+                createdAt: new Date().toISOString(),
+              },
+            ],
+      }),
+      () => {
+        setDialog(null);
+        setNotice(null);
+      },
+    );
   };
 
   const updateTask = async (
@@ -185,45 +238,40 @@ export function usePlannerDashboard() {
   ) => {
     if (!canPerformAction(role, action, targetWorkspace)) return false;
 
-    return runTaskRequest((current) => ({
-      ...current,
-      [targetWorkspace]:
-        action === "delete"
-          ? current[targetWorkspace].filter((task) => task.id !== taskId)
-          : current[targetWorkspace].map((task) =>
-              task.id === taskId ? { ...task, status: "Done" } : task,
-            ),
-    }));
+    return runRetryableTaskRequest(
+      (current) => ({
+        ...current,
+        [targetWorkspace]:
+          action === "delete"
+            ? current[targetWorkspace].filter((task) => task.id !== taskId)
+            : current[targetWorkspace].map((task) =>
+                task.id === taskId ? { ...task, status: "Done" } : task,
+              ),
+      }),
+      () => {
+        if (selectedTask?.id === taskId) setSelectedTask(null);
+      },
+    );
   };
 
-  const moveTask = (task: TaskCardTask, status: TaskStatus) => {
+  const moveTask = async (task: TaskCardTask, status: TaskStatus) => {
     if (
       task.status === status ||
-      !canPerformAction(role, "edit", workspace) ||
-      requestInFlight.current
+      !canPerformAction(role, "edit", workspace)
     ) {
-      return;
+      return false;
     }
 
-    const nextTasks = {
-      ...tasksRef.current,
-      [workspace]: tasksRef.current[workspace].map((item) =>
-        item.id === task.id ? { ...item, status } : item,
-      ),
-    };
-
-    try {
-      saveTaskStore(nextTasks);
-      tasksRef.current = nextTasks;
-      setTasks(nextTasks);
-      setError(null);
-    } catch (saveError) {
-      setError(
-        saveError instanceof Error
-          ? `Task could not be saved: ${saveError.message}`
-          : "Task could not be saved to this browser.",
-      );
-    }
+    return runRetryableTaskRequest(
+      (current) => ({
+        ...current,
+        [workspace]: current[workspace].map((item) =>
+          item.id === task.id ? { ...item, status } : item,
+        ),
+      }),
+      undefined,
+      true,
+    );
   };
 
   return {
@@ -250,6 +298,7 @@ export function usePlannerDashboard() {
     setDialog,
     setSelectedTask,
     loadSavedTasks,
+    retryLastOperation,
     saveTask,
     updateTask,
     moveTask,

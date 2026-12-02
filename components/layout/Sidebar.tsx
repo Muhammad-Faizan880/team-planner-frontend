@@ -19,7 +19,7 @@ export function Sidebar({
       </div>
       <div className="mb-3 px-3 text-[10px] font-bold tracking-widest text-muted">WORKSPACES</div>
       <button
-        className={`flex w-full items-center justify-start gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors ${workspace === "personal" ? "bg-olive-50 font-semibold text-olive-700" : "text-muted hover:bg-olive-50/70 hover:text-ink"}`}
+        className={`flex w-full items-center justify-start gap-3 rounded-xl px-3 py-3 text-left text-sm transition-[background-color,color,transform] duration-200 ease-out motion-reduce:transform-none motion-reduce:transition-none ${workspace === "personal" ? "bg-olive-50 font-semibold text-olive-700" : "text-muted hover:translate-x-0.5 hover:bg-olive-50/70 hover:text-olive-700"}`}
         onClick={() => onWorkspaceChange("personal")}
       >
         <Icon className="h-5 w-5" name="user" />
@@ -27,7 +27,7 @@ export function Sidebar({
         <small className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] text-muted">{personalCount}</small>
       </button>
       <button
-        className={`flex w-full items-center justify-start gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors ${workspace === "team" ? "bg-olive-50 font-semibold text-olive-700" : "text-muted hover:bg-olive-50/70 hover:text-ink"}`}
+        className={`flex w-full items-center justify-start gap-3 rounded-xl px-3 py-3 text-left text-sm transition-[background-color,color,transform] duration-200 ease-out motion-reduce:transform-none motion-reduce:transition-none ${workspace === "team" ? "bg-olive-50 font-semibold text-olive-700" : "text-muted hover:translate-x-0.5 hover:bg-olive-50/70 hover:text-olive-700"}`}
         onClick={() => onWorkspaceChange("team")}
       >
         <Icon className="h-5 w-5" name="team" />

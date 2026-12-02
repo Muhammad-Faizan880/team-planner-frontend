@@ -7,6 +7,7 @@ type TaskCardProps = {
   canComplete: boolean;
   canEdit: boolean;
   canDelete: boolean;
+  isSaving: boolean;
   onComplete: (task: TaskCardTask) => void;
   onEdit: (task: TaskCardTask) => void;
   onDelete: (task: TaskCardTask) => void;
@@ -19,6 +20,7 @@ export function TaskCard({
   canComplete,
   canEdit,
   canDelete,
+  isSaving,
   onComplete,
   onEdit,
   onDelete,
@@ -34,8 +36,8 @@ export function TaskCard({
         : "neutral";
   return (
     <article
-      className="flex min-h-[88px] min-w-0 items-start gap-3 rounded-xl border border-line bg-white p-3 shadow-sm transition hover:border-olive-500 hover:shadow-md sm:p-4"
-      draggable={draggable}
+      className={`flex min-h-[88px] min-w-0 animate-fade-in items-start gap-3 rounded-xl border border-line bg-white p-3 shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-olive-500 hover:shadow-md motion-reduce:animate-none motion-reduce:transform-none motion-reduce:transition-none sm:p-4 ${draggable && !isSaving ? "cursor-grab active:cursor-grabbing" : ""}`}
+      draggable={draggable && !isSaving}
       onDragStart={(event) => {
         event.dataTransfer.setData("task-id", task.id);
         onDragStart?.(task);
@@ -43,8 +45,8 @@ export function TaskCard({
     >
       <button
         type="button"
-        className={`icon-center mt-0.5 h-5 w-5 shrink-0 rounded-md border transition-colors ${task.status === "Done" ? "border-olive-500 bg-olive-500 text-white" : "border-line bg-white hover:border-olive-500"}`}
-        disabled={!canComplete}
+        className={`icon-center mt-0.5 h-5 w-5 shrink-0 rounded-md border transition-colors duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50 ${task.status === "Done" ? "border-olive-500 bg-olive-500 text-white" : "border-line bg-white hover:border-olive-500"}`}
+        disabled={!canComplete || isSaving}
         onClick={() => onComplete(task)}
         aria-label={`Mark ${task.title} complete`}
       >
@@ -70,7 +72,8 @@ export function TaskCard({
         {canEdit && (
           <button
             type="button"
-            className="rounded-md px-2 py-1 text-xs font-medium text-muted transition hover:bg-olive-50 hover:text-olive-700"
+            className="rounded-md px-2 py-1 text-xs font-medium text-muted transition-colors duration-150 ease-out hover:bg-olive-50 hover:text-olive-700 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={isSaving}
             onClick={() => onEdit(task)}
           >
             Edit
@@ -79,7 +82,8 @@ export function TaskCard({
         {canDelete && (
           <button
             type="button"
-            className="rounded-md px-2 py-1 text-xs font-medium text-red-700 transition hover:bg-red-50"
+            className="rounded-md px-2 py-1 text-xs font-medium text-red-700 transition-colors duration-150 ease-out hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={isSaving}
             onClick={() => onDelete(task)}
           >
             Delete

@@ -16,13 +16,13 @@ export function Header({
       </div>
       <div className="order-3 flex w-full gap-1 rounded-xl bg-olive-50 p-1 lg:hidden">
         <button
-          className={`flex-1 rounded-lg py-2 text-xs transition-colors ${workspace === "personal" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted"}`}
+          className={`flex-1 rounded-lg py-2 text-xs transition-all duration-200 ease-out active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none ${workspace === "personal" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted hover:bg-white/70 hover:text-olive-700"}`}
           onClick={() => onWorkspaceChange("personal")}
         >
           Personal
         </button>
         <button
-          className={`flex-1 rounded-lg py-2 text-xs transition-colors ${workspace === "team" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted"}`}
+          className={`flex-1 rounded-lg py-2 text-xs transition-all duration-200 ease-out active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none ${workspace === "team" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted hover:bg-white/70 hover:text-olive-700"}`}
           onClick={() => onWorkspaceChange("team")}
         >
           Team
@@ -35,7 +35,7 @@ export function Header({
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
         <button
           type="button"
-          className="icon-center h-9 w-9 rounded-lg text-muted transition-colors hover:bg-olive-50 hover:text-ink"
+          className="icon-center h-9 w-9 rounded-lg text-muted transition-[background-color,color,transform] duration-200 ease-out hover:scale-105 hover:bg-olive-50 hover:text-olive-700 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
           aria-label="Search"
           onClick={onSearch}
         >

@@ -60,7 +60,7 @@ function WorkspaceRoleSelector({
   return (
     <div
       ref={containerRef}
-      className={`relative w-36 shrink-0 rounded-xl border bg-white shadow-sm transition ${isOpen ? "border-olive-500 ring-2 ring-olive-100" : "border-line hover:border-olive-100"}`}
+      className={`relative w-36 shrink-0 rounded-xl border bg-white shadow-sm transition-[border-color,box-shadow] duration-200 ease-out ${isOpen ? "border-olive-500 ring-2 ring-olive-100" : "border-line hover:border-olive-100 hover:shadow-md"}`}
     >
       <button
         ref={triggerRef}
@@ -92,7 +92,7 @@ function WorkspaceRoleSelector({
         <div
           role="menu"
           aria-label="Select team role"
-          className="absolute left-0 top-full z-30 mt-2 w-full rounded-xl border border-olive-100 bg-white p-1.5 shadow-lg"
+          className="absolute left-0 top-full z-30 mt-2 w-full origin-top animate-soft-enter rounded-xl border border-olive-100 bg-white p-1.5 shadow-lg motion-reduce:animate-none"
         >
           {workspaceRoles.map((option) => (
             <button
@@ -101,7 +101,7 @@ function WorkspaceRoleSelector({
               role="menuitemradio"
               aria-checked={role === option}
               onClick={() => selectRole(option)}
-              className={`flex min-h-9 w-full items-center justify-between rounded-lg px-2.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive-500 ${
+              className={`flex min-h-9 w-full items-center justify-between rounded-lg px-2.5 text-left text-xs transition-[background-color,color,transform] duration-150 ease-out hover:translate-x-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive-500 motion-reduce:transform-none motion-reduce:transition-none ${
                 role === option
                   ? "bg-olive-50 font-semibold text-olive-700"
                   : "text-muted hover:bg-olive-100 hover:text-olive-700"
@@ -129,7 +129,7 @@ export function DashboardWelcome({
 }: Props) {
   return (
     <div className="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-      <div className="surface-card flex min-w-0 flex-col gap-2 p-5 sm:flex-row sm:items-center sm:gap-4">
+      <div className="surface-card flex min-w-0 animate-fade-in flex-col gap-2 p-5 motion-reduce:animate-none sm:flex-row sm:items-center sm:gap-4">
         <div className="flex shrink-0 items-center gap-2 text-[10px] font-bold tracking-widest text-muted sm:border-r sm:border-line sm:pr-4">
           <span
             className={`h-2 w-2 rounded-full ${workspace === "team" ? "bg-olive-500" : "bg-violet-400"}`}

@@ -36,7 +36,7 @@ export function TaskToolbar({
           <button
             type="button"
             aria-pressed={view === "board"}
-            className={`rounded-lg px-3 py-1.5 text-xs transition-colors ${view === "board" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted hover:text-ink"}`}
+            className={`rounded-lg px-3 py-1.5 text-xs transition-all duration-200 ease-out active:scale-[0.97] motion-reduce:transform-none motion-reduce:transition-none ${view === "board" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted hover:bg-white/70 hover:text-olive-700"}`}
             onClick={() => onViewChange("board")}
           >
             Board
@@ -44,13 +44,13 @@ export function TaskToolbar({
           <button
             type="button"
             aria-pressed={view === "list"}
-            className={`rounded-lg px-3 py-1.5 text-xs transition-colors ${view === "list" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted hover:text-ink"}`}
+            className={`rounded-lg px-3 py-1.5 text-xs transition-all duration-200 ease-out active:scale-[0.97] motion-reduce:transform-none motion-reduce:transition-none ${view === "list" ? "bg-white font-semibold text-olive-700 shadow-sm" : "text-muted hover:bg-white/70 hover:text-olive-700"}`}
             onClick={() => onViewChange("list")}
           >
             List
           </button>
         </div>
-        <label className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-white px-3 text-muted shadow-sm transition focus-within:border-olive-500 focus-within:ring-2 focus-within:ring-olive-100 sm:w-64 sm:flex-none lg:w-72 max-[360px]:w-full max-[360px]:flex-none">
+        <label className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-white px-3 text-muted shadow-sm transition-[border-color,box-shadow] duration-200 ease-out hover:border-olive-100 focus-within:border-olive-500 focus-within:ring-2 focus-within:ring-olive-100 motion-reduce:transition-none sm:w-64 sm:flex-none lg:w-72 max-[360px]:w-full max-[360px]:flex-none">
           <span className="sr-only">Search tasks</span>
           <Icon className="h-4 w-4 shrink-0" name="magnifying" />
           <input

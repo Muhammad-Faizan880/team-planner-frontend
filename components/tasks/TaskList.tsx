@@ -5,6 +5,7 @@ type TaskListProps = {
   canComplete: boolean;
   canEdit: boolean;
   canDelete: boolean;
+  isSaving: boolean;
   onComplete: (task: TaskCardTask) => void;
   onEdit: (task: TaskCardTask) => void;
   onDelete: (task: TaskCardTask) => void;
